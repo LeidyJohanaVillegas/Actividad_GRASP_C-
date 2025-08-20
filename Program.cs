@@ -28,9 +28,10 @@ public class Program
         try
         {
             Console.Clear();
-            Console.WriteLine("==========================");
-            Console.WriteLine("=== Sistema de Pedidos ===");
-            Console.WriteLine("==========================");
+            Console.WriteLine("==============================================================");
+            Console.WriteLine("===================== Sistema de Pedidos =====================");
+            Console.WriteLine("==============================================================");
+
 
             Cliente cliente = null;
 
@@ -42,7 +43,9 @@ public class Program
 
                 if (!long.TryParse(input, out var clienteId))
                 {
+                    Console.WriteLine("==============================================================");
                     Console.WriteLine("❌ ID inválido. Intente nuevamente.");
+                    Console.WriteLine("==============================================================");
                     continue;
                 }
 
@@ -50,11 +53,15 @@ public class Program
 
                 if (cliente == null)
                 {
+                    Console.WriteLine("==============================================================");
                     Console.WriteLine($"❌ Cliente con ID {clienteId} no existe. Intente nuevamente.");
+                    Console.WriteLine("==============================================================");
                 }
                 else
                 {
+                    Console.WriteLine("==============================================================");
                     Console.WriteLine($"🧾 Cliente encontrado: {cliente.Nombre} (ID: {cliente.Id})");
+                    Console.WriteLine("==============================================================");
                 }
             }
 
@@ -69,21 +76,28 @@ public class Program
                 // Pedir producto válido
                 while (true)
                 {
+                    Console.WriteLine("==============================================================");
                     Console.Write($"Producto {index} - ID: ");
+                    Console.WriteLine("==============================================================");
                     if (!long.TryParse(Console.ReadLine(), out productoId))
                     {
+                        Console.WriteLine("==============================================================");
                         Console.WriteLine("❌ ID de producto inválido. Intente nuevamente.");
+                        Console.WriteLine("==============================================================");
                         continue;
                     }
 
                     producto = productoRepo.FindById(productoId);
                     if (producto == null)
                     {
+                        Console.WriteLine("==============================================================");
                         Console.WriteLine($"❌ Producto con ID {productoId} no existe. Intente nuevamente.");
+                        Console.WriteLine("==============================================================");
                         continue;
                     }
-
+                    Console.WriteLine("==============================================================");
                     Console.WriteLine($"📦 Producto encontrado: {producto.Nombre} - Precio: ${producto.Precio} - Stock: {producto.Stock}");
+                    Console.WriteLine("==============================================================");
                     break;
                 }
 
@@ -92,16 +106,21 @@ public class Program
                 // Pedir cantidad válida
                 while (true)
                 {
+                    Console.WriteLine("==============================================================");
                     Console.Write($"Producto {index} - Cantidad: ");
                     if (!int.TryParse(Console.ReadLine(), out cantidad) || cantidad <= 0)
                     {
+                        Console.WriteLine("==============================================================");
                         Console.WriteLine("❌ Cantidad inválida. Intente nuevamente.");
+                        Console.WriteLine("==============================================================");
                         continue;
                     }
 
                     if (cantidad > producto.Stock)
                     {
+                        Console.WriteLine("==============================================================");
                         Console.WriteLine($"❌ Stock insuficiente. Solo hay {producto.Stock} unidades.");
+                        Console.WriteLine("==============================================================");
                         continue;
                     }
 
@@ -112,6 +131,7 @@ public class Program
                 index++;
 
                 // Preguntar si desea agregar más productos
+                Console.WriteLine("==============================================================");
                 Console.Write("¿Desea agregar otro producto? (s/n): ");
                 var respuesta = Console.ReadLine().Trim().ToLower();
 
@@ -123,7 +143,9 @@ public class Program
 
             if (items.Count == 0)
             {
+                Console.WriteLine("==============================================================");
                 Console.WriteLine("❌ No se agregó ningún producto. Terminando proceso.");
+                Console.WriteLine("==============================================================");
                 return;
             }
 
