@@ -11,22 +11,30 @@ Actividad_clase_Grasp_CSharp/
 │   └── CrearPedidoResponse.cs     # DTO para respuestas de pedidos
 ├── Domain/                        # Capa de Dominio
 │   ├── Cliente.cs                # Entidad Cliente
+│   ├── Categoria.cs              # Entidad Categoria
 │   ├── Producto.cs               # Entidad Producto
 │   ├── DetallePedido.cs          # Entidad DetallePedido
 │   └── Pedido.cs                 # Entidad Pedido (con patrones GRASP)
+├── Data/
+│   └── PedidosDbContext.cs       # DbContext EF Core (MySQL / PostgreSQL)
 ├── Repository/                    # Capa de Repositorios
 │   ├── IClienteRepository.cs     # Interfaz repositorio clientes
 │   ├── IProductoRepository.cs    # Interfaz repositorio productos
 │   ├── IPedidoRepository.cs      # Interfaz repositorio pedidos
-│   └── Impl/                     # Implementaciones
-│       ├── InMemoryClienteRepository.cs
-│       ├── InMemoryProductoRepository.cs
-│       └── InMemoryPedidoRepository.cs
+│   └── Impl/                     # Implementaciones EF Core
+│       ├── EfClienteRepository.cs
+│       ├── EfProductoRepository.cs
+│       └── EfPedidoRepository.cs
 ├── Service/                       # Capa de Servicios
 │   └── PedidoService.cs          # Caso de uso crear pedido
 ├── Controller/                    # Capa de Controladores
-│   └── PedidoController.cs       # GRASP Controller
-├── Program.cs                    # Punto de entrada y demo
+│   └── PedidoController.cs       # GRASP Controller (interfaz futura HTTP)
+├── database/
+│   └── ddl/
+│       ├── mysql_ddl.sql         # Script DDL MySQL
+│       └── postgres_ddl.sql      # Script DDL PostgreSQL
+├── Program.cs                    # Punto de entrada (failover MySQL→PostgreSQL)
+├── appsettings.json              # Cadenas de conexión
 ├── Actividad_clase_Grasp_CSharp.csproj
 └── README.md                     # Este archivo
 ```
@@ -51,6 +59,8 @@ Actividad_clase_Grasp_CSharp/
 ## Cómo Ejecutar
 
 ```bash
+dotnet restore
+dotnet build
 dotnet run
 ```
 
@@ -58,6 +68,21 @@ dotnet run
 
 - .NET 8.0 o superior
 - Visual Studio 2022 o VS Code
+- MySQL o PostgreSQL en local (el programa intenta MySQL y si falla usa PostgreSQL)
+
+## Base de Datos y DDL
+
+- Fallover automático: la app intenta conectarse primero a MySQL y si ocurre cualquier error de conexión, cae a PostgreSQL.
+- Cadenas de conexión en `appsettings.json`:
+
+  - MySQL: "MySqlDB": `server=localhost; database=pedidos; user=root; password=123456`
+  - PostgreSQL: "PostgresDB": `Host=localhost;Port=5432;Database=pedidos;Username=postgres;Password=postgres`
+
+- Scripts DDL (comentados en español) en `database/ddl/`:
+  - `mysql_ddl.sql`
+  - `postgres_ddl.sql`
+
+Puedes ejecutar estos scripts si prefieres crear las tablas manualmente. Si no, la app creará el esquema automáticamente con EF Core al iniciar (EnsureCreated).
 
 ## Ejemplo de Uso
 
@@ -69,6 +94,13 @@ El programa demo crea un pedido con:
 - Cantidades: 2 teclados + 1 mouse
 
 El resultado muestra el ID del pedido creado y el total calculado.
+
+## Integración con Frontend
+
+- Endpoints sugeridos (a implementar con Web API/Minimal API):
+  - POST `/pedidos` con body `CrearPedidoRequest` → devuelve `CrearPedidoResponse`.
+- El servicio `PedidoService` encapsula la lógica de negocio y los repositorios EF acceden a la base.
+- Si deseas, puedo agregar una Web API con Swagger para consumir desde un frontend (Angular/React/Vue).
 
 ## Características C#
 

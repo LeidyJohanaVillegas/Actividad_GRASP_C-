@@ -1,14 +1,15 @@
 namespace Dto;
 
+// DTO de entrada para crear un pedido desde el frontend
 public class CrearPedidoRequest
 {
-    public long ClienteId { get; set; }
-    public List<Item> Items { get; set; } = new List<Item>();
+    public long ClienteId { get; set; }                 // ID del cliente
+    public List<Item> Items { get; set; } = new List<Item>(); // Lista de productos
 
     public class Item
     {
-        public long ProductoId { get; set; }
-        public int Cantidad { get; set; }
+        public long ProductoId { get; set; } // ID del producto
+        public int Cantidad { get; set; }    // Unidades a comprar
 
         public Item(long productoId, int cantidad)
         {

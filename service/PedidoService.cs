@@ -4,6 +4,7 @@ using Repository;
 
 namespace Service;
 
+// Servicio de dominio para la creación de pedidos
 public class PedidoService
 {
     private readonly IClienteRepository _clienteRepo;
@@ -20,6 +21,7 @@ public class PedidoService
         _pedidoRepo = pedidoRepo;
     }
 
+    // Crea un pedido a partir del request con validaciones de existencia y stock
     public CrearPedidoResponse CrearPedido(CrearPedidoRequest req)
     {
         var cliente = _clienteRepo.FindById(req.ClienteId)
@@ -34,7 +36,7 @@ public class PedidoService
 
             if (producto.Stock < item.Cantidad)
             {
-                throw new InvalidOperationException($"Stock insuficiente para producto {producto.Id}");
+                throw new InvalidOperationException($"Stock insuficiente para producto {producto.ProductoId}");
             }
 
             pedido.AgregarDetalle(producto, item.Cantidad, producto.Precio);
@@ -43,6 +45,6 @@ public class PedidoService
         }
 
         var guardado = _pedidoRepo.Save(pedido);
-        return new CrearPedidoResponse(guardado.Id, guardado.CalcularTotal());
+        return new CrearPedidoResponse(guardado.PedidoId, (double)guardado.CalcularTotal());
     }
 }
